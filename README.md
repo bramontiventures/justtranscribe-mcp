@@ -15,8 +15,8 @@ Two ways to connect — both use the same API key and the same account limits:
 
 ## Setup
 
-1. Create a free API key at **https://justtranscribe.ai/api-keys** (free
-   during the beta, no card).
+1. Create a free API key at **https://justtranscribe.ai/api-keys** (a free
+   account works, no card).
 2. Add the server to your client.
 
 **Claude Desktop** (`claude_desktop_config.json`):
@@ -88,10 +88,13 @@ To try the plugin before it is listed, clone this repo and run
 
 ## Limits
 
-Public links only (no private or login-required videos, no live streams), up
-to 150 minutes per recording. The server enforces the same limits as the app
-and the [REST API](https://justtranscribe.ai/developers): 120 requests/minute
-per key, 3 new transcripts/hour, one processing at a time during the beta.
+Public links only (no private or login-required videos, no live streams). The
+server enforces the same limits as the app and the
+[REST API](https://justtranscribe.ai/developers). Free: 2 new transcripts every
+24 hours and the first 60 minutes of each recording. Pro (US$4.99 a month, see
+[pricing](https://justtranscribe.ai/pricing)): no daily limit and whole
+recordings up to 300 minutes. On every plan: 120 requests/minute per key and 3
+new transcripts per hour.
 File upload isn't possible over MCP — use the app or the REST API.
 
 ## Environment
