@@ -1,5 +1,8 @@
 # justtranscribe-mcp
 
+[![JustTranscribe MCP connector](https://glama.ai/mcp/connectors/io.github.bramontiventures/justtranscribe-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.bramontiventures/justtranscribe-mcp)
+[![justtranscribe-mcp MCP server](https://glama.ai/mcp/servers/bramontiventures/justtranscribe-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bramontiventures/justtranscribe-mcp)
+
 MCP server for [JustTranscribe](https://justtranscribe.ai) — transcribe public
 videos and audio into accurate, timestamped text without leaving your AI
 assistant. Paste a YouTube, TikTok or Instagram link in the chat; get the
