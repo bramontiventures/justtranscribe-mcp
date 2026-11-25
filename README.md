@@ -96,8 +96,8 @@ server enforces the same limits as the app and the
 [REST API](https://justtranscribe.ai/developers). Free: 2 new transcripts every
 24 hours and the first 60 minutes of each recording. Pro (US$4.99 a month, see
 [pricing](https://justtranscribe.ai/pricing)): no daily limit and whole
-recordings up to 300 minutes. On every plan: 120 requests/minute per key and 3
-new transcripts per hour.
+recordings up to 300 minutes. Free accounts can start 3 new transcripts per
+hour (Pro: 20). On every plan: 120 requests/minute per key.
 File upload isn't possible over MCP — use the app or the REST API.
 
 ## Environment

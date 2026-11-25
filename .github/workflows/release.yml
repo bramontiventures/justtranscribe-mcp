@@ -1,8 +1,9 @@
 name: Release
 
-# Publish to npm with provenance on every version tag (v0.1.0, v0.2.0, …).
-# Needs an npm granular automation token in the repo secret NPM_TOKEN —
-# same setup as bramontiventures/n8n-nodes-justtranscribe.
+# Publish to npm on every version tag (v0.1.0, v0.2.0, …).
+# No token: npm trusts this workflow file through "Trusted Publisher" (OIDC),
+# set on the package's Settings page at npmjs.com. Needs npm 11.5.1+, which
+# Node 24 ships. Provenance is attached automatically.
 on:
   push:
     tags:
@@ -10,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance (Sigstore attestation via GitHub OIDC)
+  id-token: write # npm trusted publishing + provenance (GitHub OIDC)
 
 jobs:
   publish:
@@ -19,9 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm run check
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public

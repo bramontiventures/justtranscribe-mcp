@@ -81,7 +81,7 @@ const TOOLS = [
     name: "transcribe_url",
     title: "Transcribe a video or audio URL",
     description:
-      'Transcribe a public video/audio URL (YouTube, TikTok, Instagram, Facebook, Pinterest, Google Drive). Waits up to ~25s so short videos come back in one call; if still processing, call get_transcript with the returned id (that call waits too) until status is "complete". Limits: public links only (no private/login-required videos, no live streams), up to 150 minutes.',
+      'Transcribe a public video/audio URL (YouTube, TikTok, Instagram, Facebook, Pinterest, Google Drive). Waits up to ~25s so short videos come back in one call; if still processing, call get_transcript with the returned id (that call waits too) until status is "complete". Limits: public links only (no private/login-required videos, no live streams), up to 300 minutes per file; on the free plan the first 60 minutes of each file are transcribed.',
     inputSchema: {
       type: "object",
       properties: {
@@ -231,7 +231,7 @@ const TOOLS = [
   {
     name: "get_account",
     title: "Account info",
-    description: "Identify the account behind the API key, with the current beta limits.",
+    description: "Identify the account behind the API key, with its plan and current limits.",
     inputSchema: { type: "object", properties: {} },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async () => {
