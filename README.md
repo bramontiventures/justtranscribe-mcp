@@ -3,18 +3,26 @@
 [![JustTranscribe MCP connector](https://glama.ai/mcp/connectors/io.github.bramontiventures/justtranscribe-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.bramontiventures/justtranscribe-mcp)
 [![justtranscribe-mcp MCP server](https://glama.ai/mcp/servers/bramontiventures/justtranscribe-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bramontiventures/justtranscribe-mcp)
 
-MCP server for [JustTranscribe](https://justtranscribe.ai) — transcribe public
-videos and audio into accurate, timestamped text without leaving your AI
-assistant. Paste a YouTube, TikTok or Instagram link in the chat; get the
-transcript back, export SRT/TXT/Markdown, or pull the AI breakdown of a
-social video. Spanish, English and dozens of languages are auto-detected.
+MCP server for [JustTranscribe](https://justtranscribe.ai) — **transcribe
+YouTube, TikTok, Instagram, Facebook and audio links into timestamped text**
+from Claude, ChatGPT, Cursor or any MCP client. Paste a link in the chat and
+get the transcript back; export SRT, VTT, TXT, Markdown or CSV; pull the AI
+breakdown of a social video.
 
-Two ways to connect — both use the same API key and the same account limits:
+**How it differs from YouTube-caption MCP servers:** it transcribes the
+**audio itself** with a speech-to-text model, so it works on videos that have
+**no captions**, on TikTok and Instagram Reels, and on Spanish and Portuguese
+with any accent. 59 languages are detected automatically; speakers are
+labelled when two or more people talk.
 
-| | Transport | For |
+Four ways to use it — all with the same account and limits:
+
+| | How | For |
 |---|---|---|
-| **Hosted** `https://justtranscribe.ai/api/mcp` | Streamable HTTP | Claude Code, Cursor, any client that supports remote servers with headers |
-| **This package** `npx justtranscribe-mcp` | stdio | Claude Desktop and other stdio-only clients |
+| **ChatGPT** | Search **JustTranscribe** in ChatGPT's plugin directory | ChatGPT users — sign in, no key |
+| **Claude** | Add **JustTranscribe** from Claude's connectors directory, or the remote server `https://justtranscribe.ai/api/mcp` | Claude.ai and Claude Desktop — OAuth sign-in, no key |
+| **Hosted MCP** `https://justtranscribe.ai/api/mcp` | Streamable HTTP | Claude Code, Cursor, VS Code, any client with remote servers |
+| **This package** `npx justtranscribe-mcp` | stdio | Claude Desktop and other stdio-only clients (API key) |
 
 ## Setup
 
@@ -41,6 +49,16 @@ Two ways to connect — both use the same API key and the same account limits:
 ```bash
 claude mcp add --transport http justtranscribe https://justtranscribe.ai/api/mcp \
   --header "Authorization: Bearer jt_live_..."
+```
+
+**Cursor** (`~/.cursor/mcp.json`) or any client that takes a remote URL:
+
+```json
+{
+  "mcpServers": {
+    "justtranscribe": { "url": "https://justtranscribe.ai/api/mcp" }
+  }
+}
 ```
 
 
