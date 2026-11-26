@@ -1,9 +1,10 @@
 name: Docker Hub
 
 # Builds the image and pushes it to Docker Hub as bramonti/justtranscribe-mcp
-# on every version tag (and by hand), then syncs DOCKERHUB.md as the repository
-# overview. Needs two repository secrets: DOCKERHUB_USERNAME (bramonti) and
-# DOCKERHUB_TOKEN (a Docker Hub personal access token with Read & Write).
+# on every version tag (and by hand). Needs two repository secrets:
+# DOCKERHUB_USERNAME (bramonti) and DOCKERHUB_TOKEN (a Read & Write access token).
+# The Hub overview is DOCKERHUB.md, pasted by hand on hub.docker.com: updating it
+# through the API needs a token with Delete scope, which this one does not have.
 on:
   push:
     tags:
@@ -37,10 +38,3 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ steps.version.outputs.v }}
-      - uses: peter-evans/dockerhub-description@v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: ${{ env.IMAGE }}
-          short-description: Transcribe audio, video and public links into timestamped text from any MCP client
-          readme-filepath: ./DOCKERHUB.md

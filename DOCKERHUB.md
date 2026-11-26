@@ -6,35 +6,21 @@ It transcribes the audio itself, so it works on videos without captions.
 
 ## Run it
 
-Get an API key at [justtranscribe.ai/api-keys](https://justtranscribe.ai/api-keys) (a free account is enough), then:
+Get an API key at [justtranscribe.ai/api-keys](https://justtranscribe.ai/api-keys) (a free account is enough), then run the image with JUSTTRANSCRIBE_API_KEY set:
 
-```bash
-docker run -i --rm -e JUSTTRANSCRIBE_API_KEY=jt_live_... bramonti/justtranscribe-mcp
-```
+    docker run -i --rm -e JUSTTRANSCRIBE_API_KEY bramonti/justtranscribe-mcp
 
-MCP client config:
+In an MCP client, use `docker` as the command with the arguments `run -i --rm -e JUSTTRANSCRIBE_API_KEY bramonti/justtranscribe-mcp`, and put the key in the client's env settings.
 
-```json
-{
-  "mcpServers": {
-    "justtranscribe": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "JUSTTRANSCRIBE_API_KEY", "bramonti/justtranscribe-mcp"],
-      "env": { "JUSTTRANSCRIBE_API_KEY": "jt_live_..." }
-    }
-  }
-}
-```
-
-No Docker needed? Connect to the hosted server instead: `https://justtranscribe.ai/api/mcp` (sign-in with OAuth, no key). Setup for Claude, ChatGPT and Cursor: [justtranscribe.ai/mcp](https://justtranscribe.ai/mcp).
+No Docker needed? Connect to the hosted server instead: https://justtranscribe.ai/api/mcp (sign-in with OAuth, no key). Setup for Claude, ChatGPT and Cursor: [justtranscribe.ai/mcp](https://justtranscribe.ai/mcp).
 
 ## Tools
 
-- `transcribe_url`: transcribe a public link and wait for the text
-- `get_transcript`: text, segments and analysis of a transcript
-- `list_transcripts`: your recent transcripts
-- `export_transcript`: SRT, VTT, TXT, Markdown or CSV
-- `delete_transcript`
-- `get_account`: plan and limits
+- transcribe_url: transcribe a public link and wait for the text
+- get_transcript: text, segments and analysis of a transcript
+- list_transcripts: your recent transcripts
+- export_transcript: SRT, VTT, TXT, Markdown or CSV
+- delete_transcript
+- get_account: plan and limits
 
 Plans and limits: [justtranscribe.ai/pricing](https://justtranscribe.ai/pricing). Source: [github.com/bramontiventures/justtranscribe-mcp](https://github.com/bramontiventures/justtranscribe-mcp) (MIT).
