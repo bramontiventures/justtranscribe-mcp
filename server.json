@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bramontiventures/justtranscribe-mcp",
   "description": "Transcribe public videos & audio (YouTube, TikTok, IG) into accurate, timestamped text via API.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "repository": {
     "url": "https://github.com/bramontiventures/justtranscribe-mcp",
     "source": "github"
@@ -34,8 +34,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <API key from https://justtranscribe.ai/api-keys>",
-          "isRequired": true,
+          "description": "Optional. Bearer <API key from https://justtranscribe.ai/api-keys>. Without it, clients sign in with OAuth.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
