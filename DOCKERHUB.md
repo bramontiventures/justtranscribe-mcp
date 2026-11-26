@@ -9,7 +9,7 @@ It transcribes the audio itself, so it works on videos without captions.
 Get an API key at [justtranscribe.ai/api-keys](https://justtranscribe.ai/api-keys) (a free account is enough), then:
 
 ```bash
-docker run -i --rm -e JUSTTRANSCRIBE_API_KEY=jt_live_... justtranscribe/justtranscribe-mcp
+docker run -i --rm -e JUSTTRANSCRIBE_API_KEY=jt_live_... bramonti/justtranscribe-mcp
 ```
 
 MCP client config:
@@ -19,7 +19,7 @@ MCP client config:
   "mcpServers": {
     "justtranscribe": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "JUSTTRANSCRIBE_API_KEY", "justtranscribe/justtranscribe-mcp"],
+      "args": ["run", "-i", "--rm", "-e", "JUSTTRANSCRIBE_API_KEY", "bramonti/justtranscribe-mcp"],
       "env": { "JUSTTRANSCRIBE_API_KEY": "jt_live_..." }
     }
   }

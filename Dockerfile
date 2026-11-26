@@ -1,5 +1,5 @@
 # JustTranscribe MCP server (stdio). Zero dependencies: just Node and one file.
-#   docker run -i --rm -e JUSTTRANSCRIBE_API_KEY=jt_live_... justtranscribe/justtranscribe-mcp
+#   docker run -i --rm -e JUSTTRANSCRIBE_API_KEY=jt_live_... bramonti/justtranscribe-mcp
 FROM node:22-alpine
 LABEL org.opencontainers.image.title="JustTranscribe MCP" \
       org.opencontainers.image.description="Transcribe audio, video and public links into timestamped text from any MCP client" \

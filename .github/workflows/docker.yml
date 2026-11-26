@@ -1,8 +1,8 @@
 name: Docker Hub
 
-# Builds the image and pushes it to Docker Hub as justtranscribe/justtranscribe-mcp
+# Builds the image and pushes it to Docker Hub as bramonti/justtranscribe-mcp
 # on every version tag (and by hand), then syncs DOCKERHUB.md as the repository
-# overview. Needs two repository secrets: DOCKERHUB_USERNAME (justtranscribe) and
+# overview. Needs two repository secrets: DOCKERHUB_USERNAME (bramonti) and
 # DOCKERHUB_TOKEN (a Docker Hub personal access token with Read & Write).
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE: justtranscribe/justtranscribe-mcp
+  IMAGE: bramonti/justtranscribe-mcp
 
 jobs:
   push:
